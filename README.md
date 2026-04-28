@@ -45,7 +45,7 @@ For multi-day projects, this is brutal. You either:
 ## Install (macOS, 30 seconds)
 
 ```bash
-git clone https://github.com/<your-account>/claude-code-memory.git
+git clone https://github.com/zf56hyh459-wq/claude-code-memory.git
 cd claude-code-memory
 bash install.sh --project-root /path/to/your/project
 ```

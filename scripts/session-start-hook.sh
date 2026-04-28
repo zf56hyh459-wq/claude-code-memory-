@@ -108,7 +108,8 @@ fi
 
 if [[ -f "$INBOX_FILE" ]]; then
     echo "**Inbox most recent entry:**"
-    awk '/^## (Last execution|最近一次执行)/{flag=1;print;next} flag && /^---$/{flag=0} flag' "$INBOX_FILE" | head -6
+    # Stop at next `## ` heading OR `---` separator (both are valid section breaks)
+    awk '/^## (Last execution|最近一次执行)/{flag=1;print;next} flag && (/^---$/ || /^## /){flag=0} flag' "$INBOX_FILE" | head -6
     echo ""
 fi
 

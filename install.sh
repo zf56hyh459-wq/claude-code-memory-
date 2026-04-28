@@ -61,8 +61,10 @@ echo "  OK: python3 + claude CLI ($CLAUDE_BIN)"
 echo ""
 echo "2/6 Copying scripts to $PROJECT_ROOT/.scripts/..."
 mkdir -p "$PROJECT_ROOT/.scripts"
-cp "$SCRIPTS_SRC"/*.py "$PROJECT_ROOT/.scripts/"
-cp "$SCRIPTS_SRC"/*.sh "$PROJECT_ROOT/.scripts/"
+# Use explicit globs (no __pycache__, no *.pyc, no .DS_Store)
+for f in "$SCRIPTS_SRC"/*.py "$SCRIPTS_SRC"/*.sh; do
+    [[ -f "$f" ]] && cp "$f" "$PROJECT_ROOT/.scripts/"
+done
 chmod +x "$PROJECT_ROOT/.scripts"/*.{py,sh} 2>/dev/null || true
 echo "  OK"
 

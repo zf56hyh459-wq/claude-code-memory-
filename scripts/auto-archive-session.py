@@ -499,9 +499,12 @@ def main():
 
     projects_dir = cfg["_projects_dir"]
     if not projects_dir.exists():
-        print(f"error: Claude Code projects dir not found: {projects_dir}", file=sys.stderr)
+        # Not a fatal error — fresh install or project never opened in Claude Code yet
+        print(f"info: Claude Code projects dir not found yet: {projects_dir}", file=sys.stderr)
         print(f"  (resolved from project root: {cfg['_project_root']})", file=sys.stderr)
-        sys.exit(1)
+        print(f"  This is normal if you haven't opened this project in Claude Code yet.", file=sys.stderr)
+        print(f"  Once you have at least one Claude Code session here, this dir will exist.", file=sys.stderr)
+        return
 
     archive_dir = resolve(cfg, "archive_dir")
     index_file = resolve(cfg, "index_file")

@@ -1,0 +1,27 @@
+{
+  "_comment": "Place this at <project>/claude-code-memory.config.json. All paths are relative to project root unless absolute. Override via CCM_* env vars.",
+
+  "archive_dir": "docs/code-archives",
+  "state_file": "docs/state.md",
+  "index_file": "docs/code-archives/index.md",
+  "improvements_file": "docs/improvements.md",
+  "inbox_file": "docs/inbox.md",
+  "code_session_index_file": "docs/code-archives/recent-sessions.md",
+
+  "claude_bin": "/Users/$(whoami)/.local/bin/claude",
+  "claude_model": "sonnet",
+  "claude_timeout_seconds": 600,
+
+  "language": "en",
+
+  "importance": {
+    "_comment": "A session is auto-archived if user_turns >= min_user_turns AND (duration_minutes >= min_duration_minutes OR files_touched >= min_files_touched).",
+    "min_user_turns": 8,
+    "min_duration_minutes": 15,
+    "min_files_touched": 3,
+    "ongoing_grace_hours": 2
+  },
+
+  "max_input_chars": 200000,
+  "reflowed_log": ".scripts/.reflowed-uuids.txt"
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Place this at ~/Library/LaunchAgents/com.user.claude-code-memory.auto-archive.plist
+  then run:
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.user.claude-code-memory.auto-archive.plist
+
+  install.sh handles this automatically.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.claude-code-memory.auto-archive</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string><PROJECT_ROOT>/.scripts/auto-archive-session.py</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Hour</key><integer>3</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Hour</key><integer>9</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Hour</key><integer>15</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+        <dict>
+            <key>Hour</key><integer>21</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string><HOME>/Library/Logs/claude-code-memory-auto-archive.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string><HOME>/Library/Logs/claude-code-memory-auto-archive.stderr.log</string>
+
+    <key>WorkingDirectory</key>
+    <string><PROJECT_ROOT></string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string><HOME>/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+        <key>CCM_PROJECT_ROOT</key>
+        <string><PROJECT_ROOT></string>
+    </dict>
+</dict>
+</plist>

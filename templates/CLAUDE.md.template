@@ -1,0 +1,54 @@
+# Project name (Claude Code entry point)
+
+This file is the on-boarding guide for a new Claude Code session opened at the
+project root.
+
+## Mandatory startup reading
+
+If you are a fresh Claude Code session, read these in order before answering:
+
+1. `docs/architecture.md` — what this project is
+2. `docs/state.md` — current state, in-progress, open items, last progress, decision log
+3. `docs/inbox.md` — most recent execution-layer feedback (may contain "system stale" warnings)
+4. `docs/improvements.md` — open improvement items (top entries are typically most pressing)
+5. `docs/code-archives/index.md` — most recent 3 archive briefs (deep history of past sessions)
+6. `docs/code-archives/recent-sessions.md` — most recent 5 sessions (auto-generated daily)
+
+After reading the above, you have enough context to take any task on this
+project.
+
+## Cross-session memory protocol (binding, not optional)
+
+If the user says "earlier / last time / I remember / we discussed X" or any
+pronoun referring to past sessions, **run the query scripts BEFORE answering**.
+Never answer from impression alone.
+
+```bash
+# Code session history (this machine)
+python3 .scripts/query-code-sessions.py --keyword "<X>"
+
+# Chat history (claude.ai exports, if available)
+python3 .scripts/query-conversations.py --keyword "<X>"
+```
+
+Use **Agent (Explore subagent)** to invoke these — keeps main context clean.
+Anti-patterns: answering from intuition; grepping the project tree directly
+(query scripts include `~/.claude/projects/` jsonl which `grep` won't); reading
+jsonl with the Read tool (single file is often >10MB).
+
+## End-of-session archive
+
+Important sessions (multi-file changes, architectural decisions, dead-end
+explorations, unfinished items) are auto-archived nightly by
+`com.user.claude-code-memory.auto-archive` launchd job into
+`docs/code-archives/YYYY-MM-DD-<topic>-Code.md`. Don't manually create these
+unless you know the auto-archive missed something.
+
+## Source layout
+
+(describe your repo's actual layout here)
+
+## Conventions
+
+(your project-specific conventions: code style, commit message format, naming,
+etc.)

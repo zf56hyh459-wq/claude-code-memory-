@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.claude-code-memory.archive-to-state</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string><PROJECT_ROOT>/.scripts/archive-to-state.py</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key><integer>4</integer>
+        <key>Minute</key><integer>0</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string><HOME>/Library/Logs/claude-code-memory-archive-to-state.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string><HOME>/Library/Logs/claude-code-memory-archive-to-state.stderr.log</string>
+
+    <key>WorkingDirectory</key>
+    <string><PROJECT_ROOT></string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string><HOME>/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+        <key>CCM_PROJECT_ROOT</key>
+        <string><PROJECT_ROOT></string>
+    </dict>
+</dict>
+</plist>

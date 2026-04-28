@@ -1,0 +1,15 @@
+{
+  "_comment": "Place this at <project>/.claude/settings.json. Triggers session-start-hook.sh on every new session start. Both repo-shared (settings.json) and machine-local (settings.local.json) variants supported by Claude Code.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash <PROJECT_ROOT>/.scripts/session-start-hook.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

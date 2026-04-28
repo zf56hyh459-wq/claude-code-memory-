@@ -1,0 +1,19 @@
+# Execution-layer feedback inbox
+
+> Each new entry overwrites the previous "Last execution" block. The full body
+> describes what was done and what was intentionally not done.
+
+## Last execution: (none yet)
+
+(when work is done in a Code session, optionally summarize here so a fresh
+session reading this file knows the most recent outcome at a glance.)
+
+## Description
+
+This file is updated when:
+
+- Claude Code finishes a major task — write a one-screen summary
+- An automated workflow runs to completion
+- A self-audit surfaces issues to address
+
+History is preserved by git. Each new entry replaces the previous one.

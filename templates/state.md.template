@@ -1,0 +1,35 @@
+# Project state
+
+> One-file snapshot of the current project state. Updated by humans on important
+> milestones, and auto-flowed by `archive-to-state.py` daily.
+>
+> When a new Claude Code session starts, the SessionStart hook reads from
+> "In progress" / "Open items" / "Last progress" / "Decision log" sections to
+> inject a summary into the new session's context.
+
+## Current phase
+
+(describe the current major phase of the project)
+
+## Completed
+
+- (each line: a milestone you've shipped, prepended with date)
+
+## In progress
+
+- (active work right now)
+
+## Open items
+
+- (things you'll get to but haven't started)
+
+## Decision log
+
+- (each line: `YYYY-MM-DD: decision text` — anything you want a future session to remember)
+
+## Last progress
+
+(the most recent prepended entry from `archive-to-state.py`. Multiple entries
+allowed, each separated by `---`. Newer at the top.)
+
+(empty — no archives flowed yet)

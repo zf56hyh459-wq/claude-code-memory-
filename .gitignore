@@ -1,0 +1,38 @@
+# Generated archives — should NOT be in OSS repo (would leak personal data)
+**/code-archives/
+**/对话存档/
+**/.reflowed-uuids.txt
+
+# State files (project-specific, would leak personal data)
+**/state.md
+**/状态.md
+**/inbox/
+**/收件箱/
+**/improvements.md
+**/待改进.md
+
+# Claude Code session jsonl (anything under .claude/projects/)
+**/.claude/projects/
+
+# Log files
+*.log
+**/Library/Logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local config that may include secrets
+claude-code-memory.config.local.json
